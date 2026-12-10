@@ -1,0 +1,8 @@
+{
+	"$schema": "./node_modules/knip/schema-jsonc.json",
+	// Paraglide loads this plugin from a file path in
+	// `project.inlang/settings.json` (`modules`), so Knip does not see an import.
+	"ignoreDependencies": ["@inlang/plugin-message-format"],
+	// mise installs mkcert (`mise.toml`), not pnpm.
+	"ignoreBinaries": ["mkcert"],
+}

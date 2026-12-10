@@ -1,0 +1,20 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import PageLayout from "$/components/layout/page-layout.astro";
+import { localizePath } from "$/lib/i18n";
+import { m } from "$/paraglide/messages.js";
+import { link } from "$/styles/link.styles";
+
+// Static hosts have one `404.html` for all URLs, so this page is only in the base locale.
+---
+
+<PageLayout title={m.not_found_title()} description={m.not_found_description()} noindex>
+	<h1>{m.not_found_heading()}</h1>
+	<p>{m.not_found_body()}</p>
+	<p>
+		<a href={localizePath("/")} {...stylex.attrs(link.base)}>
+			{m.not_found_home_link()}
+		</a>
+	</p>
+</PageLayout>

@@ -1,71 +1,80 @@
 import sitemap from "@astrojs/sitemap";
+import solid from "@astrojs/solid-js";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
-import tailwindcss from "@tailwindcss/vite";
-import compress from "astro-compress";
 import { defineConfig } from "astro/config";
-import { consola } from "consola";
-import { PORTS, SITES, SUPPORTED_ENVIRONMENTS, locales, localesCodes } from "./config";
 
-const currentEnvironment = process.env.NODE_ENV as typeof SUPPORTED_ENVIRONMENTS[number];
+import { defaultLocale, localeCodes } from "./src/config/i18n";
+import { developmentOrigin, siteOrigin } from "./src/config/origin";
+import { buildDirs } from "./src/integrations/build-dirs";
+import { localServer } from "./src/integrations/local-server";
+import { stylex } from "./src/integrations/stylex";
+import vercel from "./vercel.json" with { type: "json" };
 
-if (!SUPPORTED_ENVIRONMENTS.includes(currentEnvironment)) {
-	throw new Error(`Invalid NODE_ENV. Must be one of ${SUPPORTED_ENVIRONMENTS.join(", ")}.`);
-}
-
-consola.info(`Running in ${process.env.NODE_ENV} mode. \n`);
+// Hashed build assets. `vercel.json` caches `/assets/(.*)` as immutable, so keep
+// the two in sync, and do not put files without a hash in `public/assets/`.
+const assetsDir = "assets";
 
 export default defineConfig({
+	site: siteOrigin,
+	output: "static",
+	// `/cs/about`, not `/cs/about/`. Vercel matches this with `cleanUrls`.
+	trailingSlash: "never",
 	build: {
-		format: "directory",
-		assets: "assets"
+		format: "file",
+		assets: assetsDir,
 	},
-
 	i18n: {
-		locales,
-		defaultLocale: "en"
+		locales: localeCodes,
+		defaultLocale,
+		routing: {
+			prefixDefaultLocale: false,
+		},
 	},
-
 	integrations: [
-		compress({
-			HTML: true,
-			CSS: false,
-			JavaScript: false,
-			SVG: false,
-			Image: false,
-			Logger: 0
+		buildDirs({ vercelOutputDirectory: vercel.outputDirectory }),
+		solid(),
+		stylex(),
+		localServer({
+			origin: developmentOrigin,
+			headerRules: vercel.headers,
 		}),
 		sitemap({
 			i18n: {
-				defaultLocale: "en",
-				locales: localesCodes
-			}
-		})
+				defaultLocale,
+				locales: Object.fromEntries(localeCodes.map((locale) => [locale, locale])),
+			},
+		}),
 	],
-
-	prefetch: {
-		defaultStrategy: "viewport"
-	},
-
-	server({ command }) {
-		return {
-			host: true,
-			port: PORTS[command]
-		};
-	},
-
-	site: SITES[currentEnvironment],
-
-	trailingSlash: "never",
-
 	vite: {
+		build: {
+			// Do not inline assets as `data:` URLs: the CSP blocks `data:` fonts and scripts.
+			assetsInlineLimit: 0,
+			rolldownOptions: {
+				output: {
+					// All environments: the prerender build writes the page CSS.
+					assetFileNames: `${assetsDir}/[hash][extname]`,
+				},
+			},
+		},
+		environments: {
+			client: {
+				build: {
+					rolldownOptions: {
+						output: {
+							entryFileNames: `${assetsDir}/[hash].js`,
+							chunkFileNames: `${assetsDir}/[hash].js`,
+							assetFileNames: `${assetsDir}/[hash][extname]`,
+						},
+					},
+				},
+			},
+		},
 		plugins: [
 			paraglideVitePlugin({
 				project: "./project.inlang",
 				outdir: "./src/paraglide",
-				includeEslintDisableComment: false,
-				strategy: ["baseLocale"]
+				strategy: ["url", "globalVariable", "baseLocale"],
 			}),
-			tailwindcss()
-		]
-	}
+		],
+	},
 });

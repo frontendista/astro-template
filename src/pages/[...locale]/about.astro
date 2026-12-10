@@ -1,0 +1,14 @@
+---
+import PageLayout from "$/components/layout/page-layout.astro";
+import { getLocaleStaticPaths } from "$/lib/i18n";
+import { m } from "$/paraglide/messages.js";
+
+export function getStaticPaths() {
+	return getLocaleStaticPaths();
+}
+---
+
+<PageLayout title={m.about_title()} description={m.about_description()}>
+	<h1>{m.about_heading()}</h1>
+	<p>{m.about_body()}</p>
+</PageLayout>

@@ -1,0 +1,33 @@
+packages:
+  - .
+
+# Supply-chain hardening: https://pnpm.io/supply-chain-security
+
+# Do not resolve versions that are less than 1 day old (in minutes).
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+# Approved by the project owner on 2026-12-11 for all versions. An entry without
+# a version also excludes future versions, so keep this list short.
+minimumReleaseAgeExclude:
+  - "astro"
+  - "@astrojs/*"
+  - "@frontendista/config"
+
+trustPolicy: no-downgrade
+# Reviewed exceptions only: exact `name@version`, with the reason.
+trustPolicyExclude: []
+
+# Transitive dependencies must come from the registry, not from git or tarballs.
+blockExoticSubdeps: true
+
+# Approve each install script here. No dependency needs one now.
+allowBuilds: {}
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+
+saveExact: true
+savePrefix: ""

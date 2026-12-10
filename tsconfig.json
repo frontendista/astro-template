@@ -1,24 +1,16 @@
 {
-	"extends": "astro/tsconfigs/strictest",
+	"extends": ["astro/tsconfigs/strict", "@frontendista/config/tsconfig/base.json"],
+	"include": [".astro/types.d.ts", "**/*"],
+	// Paraglide generates `src/paraglide`. Do not report its diagnostics.
+	"exclude": ["src/paraglide"],
 	"compilerOptions": {
-		"baseUrl": ".",
+		/* Solid 2 JSX (the JSX runtime is in `@solidjs/web`) */
+		"jsx": "preserve",
+		"jsxImportSource": "@solidjs/web",
+
+		/* Import alias */
 		"paths": {
-			"@/styles/*": [
-				"./src/styles/*"
-			],
-			"@/components/*": [
-				"./src/components/*"
-			],
-			"@/paraglide/*": [
-				"./src/paraglide/*"
-			]
-		},
-	},
-	"include": [
-		".astro/types.d.ts",
-		"**/*"
-	],
-	"exclude": [
-		"dist"
-	]
+			"$/*": ["./src/*"]
+		}
+	}
 }

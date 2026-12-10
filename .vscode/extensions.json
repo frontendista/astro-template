@@ -1,9 +1,8 @@
 {
 	"recommendations": [
+		"oxc.oxc-vscode",
 		"astro-build.astro-vscode",
-		"dbaeumer.vscode-eslint",
-		"bradlc.vscode-tailwindcss",
-		"dejmedus.tailwind-sorter",
-		"inlang.vs-code-extension"
+		"ms-playwright.playwright",
+		"editorconfig.editorconfig"
 	]
 }

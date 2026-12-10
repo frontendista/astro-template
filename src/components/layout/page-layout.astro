@@ -1,0 +1,114 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { site } from "$/config/site";
+import { getPagePath, localizePath } from "$/lib/i18n";
+import { getSeoTags } from "$/lib/seo";
+import { m } from "$/paraglide/messages.js";
+import { type Locale, getLocale, getTextDirection } from "$/paraglide/runtime.js";
+import { link } from "$/styles/link.styles";
+import LanguageSwitcher from "./language-switcher.astro";
+import { styles } from "./page-layout.styles";
+
+import "@frontendista/design-system/reset.css";
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	/** The locales that have a translation of the page. By default, all locales. */
+	translations?: readonly Locale[];
+	/** The language switcher link for locales without a translation. By default, `/`. */
+	fallbackPath?: string;
+}
+
+const { title, description, noindex = false, translations, fallbackPath } = Astro.props;
+const path = getPagePath(Astro.url.pathname);
+const seo = getSeoTags(path, {
+	noindex,
+	translations,
+});
+
+const navLinks = [
+	{
+		path: "/",
+		label: m.nav_home(),
+	},
+	{
+		path: "/about",
+		label: m.nav_about(),
+	},
+];
+---
+
+{/* The site has its own translations: `translate="no"` and the `google` meta tag stop browser translation. */}
+<html lang={getLocale()} dir={getTextDirection()} translate="no" {...stylex.attrs(styles.page)}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{`${title} | ${m.site_name()}`}</title>
+		<meta name="description" content={description} />
+		{/* The browser uses the first tag that matches. */}
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content={site.themeColor.light}
+		/>
+		<meta name="theme-color" content={site.themeColor.dark} />
+		<meta name="google" content="notranslate" />
+		{/* iOS home screen name. Without it, iOS uses the page title. */}
+		<meta name="apple-mobile-web-app-title" content={m.site_short_name()} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={m.site_name()} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:locale" content={seo.ogLocale} />
+		{seo.ogLocaleAlternates.map((locale) => (
+			<meta property="og:locale:alternate" content={locale} />
+		))}
+		{seo.noindex && <meta name="robots" content="noindex" />}
+		{seo.canonical && <meta property="og:url" content={seo.canonical} />}
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{seo.canonical && <link rel="canonical" href={seo.canonical} />}
+		{seo.alternates.map((alternate) => (
+			<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+		))}
+		{seo.jsonLd && <script is:inline type="application/ld+json" set:html={seo.jsonLd} />}
+		{/* StyleX CSS in `dev`. The build adds it to the CSS file (`src/integrations/stylex.ts`). */}
+		{import.meta.env.DEV && <link rel="stylesheet" href="/virtual:stylex.css" />}
+	</head>
+	<body>
+		<a href="#main" {...stylex.attrs(link.base, styles.skipLink)}>
+			{m.skip_link()}
+		</a>
+		<header>
+			<nav aria-label={m.nav_label()}>
+				<ul>
+					{navLinks.map((navLink) => (
+						<li>
+							<a
+								href={localizePath(navLink.path)}
+								aria-current={navLink.path === path ? "page" : undefined}
+								{...stylex.attrs(link.base)}
+							>
+								{navLink.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+			{/* A page with `noindex` (404) exists only in the base locale. */}
+			<LanguageSwitcher
+				translations={noindex ? [] : translations}
+				fallbackPath={noindex ? "/" : fallbackPath}
+			/>
+		</header>
+		<main id="main">
+			<slot />
+		</main>
+	</body>
+</html>

@@ -1,0 +1,39 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { localeNames } from "$/config/i18n";
+import { getPagePath, localizePath } from "$/lib/i18n";
+import { m } from "$/paraglide/messages.js";
+import { type Locale, getLocale, getTextDirection, locales } from "$/paraglide/runtime.js";
+import { link } from "$/styles/link.styles";
+
+interface Props {
+	translations?: readonly Locale[] | undefined;
+	/** The link for locales without a translation (for example, the blog index for a blog post). */
+	fallbackPath?: string | undefined;
+}
+
+// Always show all locales, so that the navigation is the same on all pages.
+const current = getLocale();
+const path = getPagePath(Astro.url.pathname);
+const { translations = locales, fallbackPath = "/" } = Astro.props;
+---
+
+<nav aria-label={m.language_switcher_label()}>
+	<ul>
+		{locales.map((locale) => (
+			<li>
+				<a
+					href={localizePath(translations.includes(locale) ? path : fallbackPath, locale)}
+					hreflang={locale}
+					lang={locale}
+					dir={getTextDirection(locale)}
+					aria-current={locale === current ? "true" : undefined}
+					{...stylex.attrs(link.base)}
+				>
+					{localeNames[locale]}
+				</a>
+			</li>
+		))}
+	</ul>
+</nav>

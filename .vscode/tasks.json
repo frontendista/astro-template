@@ -2,44 +2,69 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "development 🟪",
-			"detail": "Run's Astro development server",
-			"icon": {
-				"id": "play",
-				"color": "terminal.ansiMagenta"
+			"label": "dev",
+			"icon": { "id": "rocket", "color": "terminal.ansiGreen" },
+			"detail": "Start the Astro dev server with HTTPS on port 443",
+			"type": "shell",
+			"command": "pnpm run dev",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
 			},
 			"presentation": {
-				"echo": false,
-				"reveal": "always",
-				"focus": false,
-				"panel": "new",
-				"showReuseMessage": false,
+				"panel": "dedicated",
 				"clear": true
 			},
+			"problemMatcher": {
+				"owner": "astro",
+				"pattern": {
+					"regexp": "^__never_match__$"
+				},
+				"background": {
+					"activeBegins": true,
+					"beginsPattern": "astro\\s+v\\d",
+					"endsPattern": "Local\\s"
+				}
+			}
+		},
+		{
+			"label": "build",
+			"icon": { "id": "package", "color": "terminal.ansiBlue" },
+			"detail": "Build the site for production",
 			"type": "shell",
-			"command": "bun run dev",
+			"command": "pnpm run build",
 			"group": "build",
+			"presentation": {
+				"panel": "shared",
+				"clear": true
+			},
 			"problemMatcher": []
 		},
 		{
-			"label": "build:preview 🟪",
-			"detail": "Builds the project and starts a preview server",
-			"icon": {
-				"id": "rocket",
-				"color": "terminal.ansiMagenta"
-			},
+			"label": "build & preview",
+			"icon": { "id": "eye", "color": "terminal.ansiMagenta" },
+			"detail": "Build the site, then serve the production build",
+			"type": "shell",
+			"command": "pnpm run preview",
+			"dependsOn": ["build"],
+			"isBackground": true,
+			"group": "build",
 			"presentation": {
-				"echo": false,
-				"reveal": "always",
-				"focus": false,
-				"panel": "new",
-				"showReuseMessage": false,
+				"panel": "dedicated",
 				"clear": true
 			},
-			"type": "shell",
-			"command": "bun run build:preview",
-			"group": "build",
-			"problemMatcher": []
+			"problemMatcher": {
+				"owner": "astro",
+				"pattern": {
+					"regexp": "^__never_match__$"
+				},
+				"background": {
+					"activeBegins": true,
+					"beginsPattern": "astro\\s+v\\d",
+					"endsPattern": "Local\\s"
+				}
+			}
 		}
 	]
 }
