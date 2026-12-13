@@ -98,3 +98,12 @@ test("vercel.json sends the manifest with the media type of a web app manifest",
 
 	expect(getVercelHeaders(path).get("content-type")).toBe("application/manifest+json");
 });
+
+// `@astrojs/solid-js` turns on the Vite manifest of the client build. It shows
+// the dependency paths, so the build removes it (`buildDirs` in
+// src/integrations/build-dirs.ts).
+test("build does not deploy the Vite manifest", async ({ request }) => {
+	const response = await request.get("/.vite/manifest.json");
+
+	expect(response.status()).toBe(404);
+});

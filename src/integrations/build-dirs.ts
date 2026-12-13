@@ -1,3 +1,4 @@
+import { rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import type { AstroIntegration } from "astro";
@@ -50,11 +51,23 @@ function getAppDir(command: "dev" | "build" | "preview" | "sync", vercelOutputDi
 		: ".dist/dev";
 }
 
-/** Sets the build and cache folders of each command (see `getAppDir`). */
+/**
+ * Sets the build and cache folders of each command (see `getAppDir`).
+ *
+ * After the build, it removes `.vite/` from the build files. `@astrojs/solid-js`
+ * turns on the Vite manifest of the client build, and Astro does not remove it.
+ * Vercel would deploy it, and it shows the dependency paths.
+ */
 export function buildDirs({ vercelOutputDirectory }: BuildDirsOptions): AstroIntegration {
 	return {
 		name: "build-dirs",
 		hooks: {
+			"astro:build:done": async ({ dir }) => {
+				await rm(new URL(".vite/", dir), {
+					recursive: true,
+					force: true,
+				});
+			},
 			"astro:config:setup": ({ command, config, updateConfig }) => {
 				const appDir = new URL(`${getAppDir(command, vercelOutputDirectory)}/`, config.root);
 				updateConfig({
