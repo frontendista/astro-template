@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
-// Keep `Allow: /` for `noindex` pages: a crawler that cannot read a page does not see its `noindex`.
+// Keep `Allow: /` for `noindex` pages: a crawler that cannot read a page does
+// not see its `noindex`.
 export const GET: APIRoute = ({ site }) => {
 	if (!site) {
 		throw new Error("Set `site` in astro.config.ts. robots.txt needs an absolute sitemap URL.");
