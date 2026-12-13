@@ -5,4 +5,7 @@
 	"ignoreDependencies": ["@inlang/plugin-message-format"],
 	// mise installs mkcert (`mise.toml`), not pnpm.
 	"ignoreBinaries": ["mkcert"],
+	// Fail when an ignore entry or entry pattern is no longer necessary, so this
+	// file does not keep stale exceptions.
+	"treatConfigHintsAsErrors": true,
 }

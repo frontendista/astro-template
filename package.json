@@ -30,7 +30,7 @@
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.7",
 		"@astrojs/solid-js": "8.0.1",
-		"@frontendista/design-system": "github:frontendista/design-system#cd37cc85763e705622890d83016b9d7b38d2f510",
+		"@frontendista/design-system": "github:frontendista/design-system#4a7a6a883cdec8193f5861df3e188c1b8c66b0a2",
 		"@solidjs/web": "2.0.5",
 		"@stylexjs/stylex": "0.19.2",
 		"astro": "7.5.0",

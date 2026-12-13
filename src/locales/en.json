@@ -3,7 +3,7 @@
 	"site_name": "Astro Template",
 	"site_short_name": "Astro",
 	"site_description": "A static site built with Astro.",
-	"skip_link": "Skip to content",
+	"skip_link": "Skip to main content",
 	"nav_label": "Main",
 	"nav_home": "Home",
 	"nav_about": "About",

@@ -3,7 +3,7 @@
 	"site_name": "Astro Template",
 	"site_short_name": "Astro",
 	"site_description": "אתר סטטי שנבנה עם Astro.",
-	"skip_link": "דילוג לתוכן",
+	"skip_link": "דילוג לתוכן הראשי",
 	"nav_label": "ראשי",
 	"nav_home": "דף הבית",
 	"nav_about": "אודות",

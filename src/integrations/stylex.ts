@@ -10,6 +10,26 @@ import type { AstroIntegration } from "astro";
  */
 const designSystem = "@frontendista/design-system";
 
+/** A browser version in the format of Lightning CSS. */
+function version(major: number, minor = 0) {
+	return major * 65_536 + minor * 256;
+}
+
+/**
+ * The oldest browsers of the site. The color tokens use `light-dark()`, and
+ * `@frontendista/design-system/theme.css` selects the theme. These browsers
+ * support `light-dark()`, so Lightning CSS keeps it. For older browsers, it
+ * adds a polyfill that `data-theme` cannot control. Keep the same targets as
+ * the design site of `@frontendista/design-system`.
+ */
+const targets = {
+	chrome: version(123),
+	edge: version(123),
+	firefox: version(120),
+	safari: version(17, 5),
+	ios_saf: version(17, 5),
+};
+
 /**
  * Compiles StyleX (`stylex.create` and the other compile-time functions) in
  * `.ts` and `.tsx` files. Do not call them in `.astro` files: the plugin does
@@ -26,7 +46,10 @@ export function stylex(): AstroIntegration {
 		hooks: {
 			"astro:config:setup": ({ command, updateConfig, injectScript }) => {
 				// Vite minifies its CSS before the plugin adds the StyleX CSS.
-				const lightningcssOptions = { minify: command === "build" };
+				const lightningcssOptions = {
+					minify: command === "build",
+					targets,
+				};
 				updateConfig({
 					vite: {
 						plugins: [

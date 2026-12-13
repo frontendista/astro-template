@@ -12,7 +12,7 @@ test("keyboard user skips to the main content", async ({ page }) => {
 	).toBeVisible();
 
 	await page.keyboard.press("Tab");
-	const skipLink = page.getByRole("link", { name: "Skip to content" });
+	const skipLink = page.getByRole("link", { name: "Skip to main content" });
 	await expect(skipLink).toBeFocused();
 	await expect(skipLink).toBeInViewport();
 

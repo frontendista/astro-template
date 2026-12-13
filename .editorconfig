@@ -1,3 +1,8 @@
+# EditorConfig: https://editorconfig.org
+# Keep these rules in sync with the oxfmt preset of @frontendista/config
+# (useTabs, tabWidth, printWidth; see oxfmt.config.ts) and .gitattributes
+# (eol=lf).
+
 root = true
 
 [*]
@@ -10,10 +15,15 @@ indent_size = 2
 tab_width = 2
 max_line_length = 100
 
-# YAML does not allow tabs.
+# YAML does not allow tabs for indentation.
 [*.{yaml,yml}]
 indent_style = space
+indent_size = 2
 
-# Two trailing spaces are a line break in Markdown.
+# Two trailing spaces are a hard line break in Markdown.
 [*.md]
 trim_trailing_whitespace = false
+
+# Windows scripts need CRLF (see .gitattributes).
+[*.{bat,cmd,ps1}]
+end_of_line = crlf

@@ -192,8 +192,8 @@ importers:
         specifier: 8.0.1
         version: 8.0.1(@babel/core@7.29.19)(@solidjs/web@2.0.5(solid-js@2.0.5))(@types/node@26.6.11)(jiti@2.7.0)(solid-js@2.0.5)(yaml@2.9.1)
       '@frontendista/design-system':
-        specifier: github:frontendista/design-system#cd37cc85763e705622890d83016b9d7b38d2f510
-        version: https://codeload.github.com/frontendista/design-system/tar.gz/cd37cc85763e705622890d83016b9d7b38d2f510(@stylexjs/stylex@0.19.2)
+        specifier: github:frontendista/design-system#4a7a6a883cdec8193f5861df3e188c1b8c66b0a2
+        version: https://codeload.github.com/frontendista/design-system/tar.gz/4a7a6a883cdec8193f5861df3e188c1b8c66b0a2(@stylexjs/stylex@0.19.2)
       '@solidjs/web':
         specifier: 2.0.5
         version: 2.0.5(solid-js@2.0.5)
@@ -218,7 +218,7 @@ importers:
         version: 4.14.1(playwright-core@1.65.1)
       '@frontendista/config':
         specifier: github:frontendista/config#d536cc2481020707ce9d05abb49b877204307739
-        version: https://codeload.github.com/frontendista/config/tar.gz/d536cc2481020707ce9d05abb49b877204307739(eslint@10.17.0(jiti@2.7.0))(oxfmt@0.82.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint-tsgolint@7.0.2009)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))
+        version: https://codeload.github.com/frontendista/config/tar.gz/d536cc2481020707ce9d05abb49b877204307739(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0))(eslint@10.17.0(jiti@2.7.0))
       '@inlang/paraglide-js':
         specifier: 3.3.0
         version: 3.3.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -717,20 +717,9 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-R8BrI6X3Vc5eFMD/ZLNCLs1U4EyUjKYN54/an3cY8npv02CqabdLXuST4S1r7+oS218qaCeyG45ufstLoMZtXQ==, tarball: https://codeload.github.com/frontendista/config/tar.gz/d536cc2481020707ce9d05abb49b877204307739}
     version: 0.1.0
     engines: {node: 26.x}
-    peerDependencies:
-      oxfmt: '>=0.80.0'
-      oxlint: '>=1.95.0'
-      oxlint-tsgolint: '>=7.0.2009'
-    peerDependenciesMeta:
-      oxfmt:
-        optional: true
-      oxlint:
-        optional: true
-      oxlint-tsgolint:
-        optional: true
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/cd37cc85763e705622890d83016b9d7b38d2f510':
-    resolution: {gitHosted: true, integrity: sha512-nMhNeKh8j2xWr5aWLVnzWIkqQilM/p+d5YAEGk35OUZn1N1RT0KYPXVxnJs9oOW8bGiSxUOFrizJWRq0BfaJcQ==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/cd37cc85763e705622890d83016b9d7b38d2f510}
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/4a7a6a883cdec8193f5861df3e188c1b8c66b0a2':
+    resolution: {gitHosted: true, integrity: sha512-Q51axeakJ0Q/FKergneOQPrDzwB4nfbDR3pAu1KVe0egUIUrUoDAtpaScdPbrN58JdApCu41Iefl0hYJTrtRkA==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/4a7a6a883cdec8193f5861df3e188c1b8c66b0a2}
     version: 0.0.0
     engines: {node: 26.x}
     peerDependencies:
@@ -3911,7 +3900,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@frontendista/config@https://codeload.github.com/frontendista/config/tar.gz/d536cc2481020707ce9d05abb49b877204307739(eslint@10.17.0(jiti@2.7.0))(oxfmt@0.82.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint-tsgolint@7.0.2009)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))':
+  '@frontendista/config@https://codeload.github.com/frontendista/config/tar.gz/d536cc2481020707ce9d05abb49b877204307739(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0))(eslint@10.17.0(jiti@2.7.0))':
     dependencies:
       '@stylistic/eslint-plugin': 6.0.1(eslint@10.17.0(jiti@2.7.0))(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))
     optionalDependencies:
@@ -3919,9 +3908,12 @@ snapshots:
       oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint: 7.0.2009
     transitivePeerDependencies:
+      - '@astrojs/compiler-rs'
       - eslint
+      - svelte
+      - vite-plus
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/cd37cc85763e705622890d83016b9d7b38d2f510(@stylexjs/stylex@0.19.2)':
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/4a7a6a883cdec8193f5861df3e188c1b8c66b0a2(@stylexjs/stylex@0.19.2)':
     dependencies:
       '@stylexjs/stylex': 0.19.2
 

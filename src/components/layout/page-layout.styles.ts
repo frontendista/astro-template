@@ -2,11 +2,17 @@ import { colors } from "@frontendista/design-system/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 export const styles = stylex.create({
-	/** Dark by default, light with `prefers-color-scheme: light`. */
+	/**
+	 * The theme comes from `@frontendista/design-system/theme.css`: dark by
+	 * default, light with `prefers-color-scheme: light`. Do not set
+	 * `colorScheme` here: it can override `data-theme`.
+	 */
 	page: {
-		colorScheme: "dark light",
 		backgroundColor: colors.background,
 		color: colors.contentPrimary,
+		// `DESIGN.md` of the design system does not specify a font yet.
+		fontFamily:
+			'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
 	},
 	/** Visible only when it has the keyboard focus. */
 	skipLink: {
@@ -16,11 +22,11 @@ export const styles = stylex.create({
 		},
 		insetBlockStart: {
 			default: null,
-			":focus": "1rem",
+			":focus": "0.5rem",
 		},
 		insetInlineStart: {
 			default: null,
-			":focus": "1rem",
+			":focus": "0.5rem",
 		},
 		zIndex: {
 			default: null,
@@ -59,6 +65,10 @@ export const styles = stylex.create({
 			":focus": "normal",
 		},
 		borderWidth: 0,
+		borderRadius: {
+			default: null,
+			":focus": "0.25rem",
+		},
 		backgroundColor: {
 			default: null,
 			":focus": colors.surface,
