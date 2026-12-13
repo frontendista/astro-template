@@ -133,5 +133,7 @@ test("search engines do not index the not-found page", async ({ page }) => {
 	await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 	await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
 	await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+	// The page exists only in the base locale (src/pages/404.astro).
+	await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveCount(0);
 	await expectNoAxeViolations(page);
 });

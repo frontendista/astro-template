@@ -32,14 +32,13 @@ export function getSeoTags(
 	// `URL` writes the root as `https://example.com/`, as the sitemap does.
 	const url = (target: Locale) => new URL(getAbsoluteLocaleUrl(target, path)).href;
 	const ogLocale = getOpenGraphLocale(locale);
-	const ogLocaleAlternates = translations
-		.filter((target) => target !== locale)
-		.map((target) => getOpenGraphLocale(target));
 
+	// A `noindex` page (for example, the 404 page) has no URLs, so it also has no
+	// other locales.
 	if (noindex) {
 		return {
 			ogLocale,
-			ogLocaleAlternates,
+			ogLocaleAlternates: [],
 			noindex,
 			canonical: undefined,
 			alternates: [],
@@ -47,6 +46,9 @@ export function getSeoTags(
 		};
 	}
 
+	const ogLocaleAlternates = translations
+		.filter((target) => target !== locale)
+		.map((target) => getOpenGraphLocale(target));
 	const canonical = url(locale);
 	const alternates =
 		translations.length > 1
