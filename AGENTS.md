@@ -6,6 +6,7 @@
 - Type-aware lint rules do not run in `.astro` files. Put logic in `.ts` files.
 - Style with StyleX. Call `stylex.create` only in `.ts` or `.tsx` files: the StyleX plugin does not compile `.astro` files. In `.astro` files, use `stylex.attrs(styles.x)`.
 - Use the color roles of `@frontendista/design-system/tokens.stylex` (`colors.x`). Do not hard-code colors or import the palette. Its `DESIGN.md` tells which role to use. Style links with `link.base` (`src/styles/link.styles.ts`).
+- The supported browsers are `browserslist` in `package.json` (StyleX reads it, and `astro.config.ts` gives it to Vite). Do not add CSS polyfills or fallbacks for older browsers.
 - Keep TypeScript 6: `astro check` does not support TypeScript 7.
 - Before you finish a task that changes behavior, run `pnpm test:e2e`. Do not run `pnpm test:e2e:ui`.
 - Write E2E tests of user flows in `e2e/features/<feature>/`. Do not put the tests of the project in `e2e/template/`.
