@@ -14,6 +14,19 @@ export const styles = stylex.create({
 		fontFamily:
 			'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
 	},
+	/**
+	 * The viewport uses `viewport-fit=cover` (see `page-layout.astro`), so the
+	 * page goes below the notch, the rounded corners, and the home indicator of a
+	 * phone. This padding keeps the content in the safe area. The value is 0 on
+	 * screens without these parts. The insets are physical, so the padding uses
+	 * physical sides, also in right-to-left locales.
+	 */
+	body: {
+		paddingTop: "env(safe-area-inset-top)",
+		paddingRight: "env(safe-area-inset-right)",
+		paddingBottom: "env(safe-area-inset-bottom)",
+		paddingLeft: "env(safe-area-inset-left)",
+	},
 	/** Visible only when it has the keyboard focus. */
 	skipLink: {
 		position: {
