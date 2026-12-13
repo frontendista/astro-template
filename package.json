@@ -30,7 +30,7 @@
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.7",
 		"@astrojs/solid-js": "8.0.1",
-		"@frontendista/design-system": "github:frontendista/design-system#4a7a6a883cdec8193f5861df3e188c1b8c66b0a2",
+		"@frontendista/design-system": "github:frontendista/design-system#e78c203e33da03d5cab1599ab5cc65f122589b6b",
 		"@solidjs/web": "2.0.5",
 		"@stylexjs/stylex": "0.19.2",
 		"astro": "7.5.0",
@@ -40,7 +40,7 @@
 		"@astrojs/check": "0.9.12",
 		"@astrojs/compiler-rs": "0.6.0",
 		"@axe-core/playwright": "4.14.1",
-		"@frontendista/config": "github:frontendista/config#d536cc2481020707ce9d05abb49b877204307739",
+		"@frontendista/config": "github:frontendista/config#31ede811039f391218d285d2cccbad378ebdc236",
 		"@inlang/paraglide-js": "3.3.0",
 		"@inlang/plugin-message-format": "4.6.3",
 		"@playwright/test": "1.65.1",
