@@ -1,0 +1,41 @@
+---
+import * as stylex from "@stylexjs/stylex";
+
+import { m } from "$/paraglide/messages.js";
+import { styles } from "./theme-switcher.styles";
+
+// `@frontendista/design-system/theme` saves the selected theme in
+// `localStorage`. "System" removes it: the page follows the browser theme.
+const options = [
+	{
+		value: "system",
+		label: m.theme_system(),
+	},
+	{
+		value: "light",
+		label: m.theme_light(),
+	},
+	{
+		value: "dark",
+		label: m.theme_dark(),
+	},
+];
+---
+
+<fieldset {...stylex.attrs(styles.group)}>
+	<legend>{m.theme_switcher_label()}</legend>
+	<div {...stylex.attrs(styles.options)}>
+		{options.map((option) => (
+			<label {...stylex.attrs(styles.option)}>
+				<input type="radio" name="theme" value={option.value} checked={option.value === "system"} />
+				{option.label}
+			</label>
+		))}
+	</div>
+</fieldset>
+
+<script>
+	import { setupThemeSwitcher } from "./theme-switcher";
+
+	setupThemeSwitcher();
+</script>

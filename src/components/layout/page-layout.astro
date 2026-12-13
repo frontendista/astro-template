@@ -1,4 +1,5 @@
 ---
+import { themeScript } from "@frontendista/design-system/theme";
 import * as stylex from "@stylexjs/stylex";
 
 import { site } from "$/config/site";
@@ -8,6 +9,7 @@ import { m } from "$/paraglide/messages.js";
 import { type Locale, getLocale, getTextDirection } from "$/paraglide/runtime.js";
 import { link } from "$/styles/link.styles";
 import LanguageSwitcher from "./language-switcher.astro";
+import ThemeSwitcher from "./theme-switcher.astro";
 import { styles } from "./page-layout.styles";
 
 import "@frontendista/design-system/reset.css";
@@ -56,6 +58,8 @@ const navLinks = [
 			content={site.themeColor.light}
 		/>
 		<meta name="theme-color" content={site.themeColor.dark} />
+		{/* After the `theme-color` tags. Before the first paint, it shows the theme that the user saved (`ThemeSwitcher`), and it keeps the `theme-color` tags equal to the theme. */}
+		<script is:inline set:html={themeScript} />
 		<meta name="google" content="notranslate" />
 		{/* iOS home screen name. Without it, iOS uses the page title. */}
 		<meta name="apple-mobile-web-app-title" content={m.site_short_name()} />
@@ -107,6 +111,7 @@ const navLinks = [
 				translations={noindex ? [] : translations}
 				fallbackPath={noindex ? "/" : fallbackPath}
 			/>
+			<ThemeSwitcher />
 		</header>
 		<main id="main">
 			<slot />

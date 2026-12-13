@@ -4,7 +4,8 @@ import * as stylex from "@stylexjs/stylex";
 export const styles = stylex.create({
 	/**
 	 * The theme comes from `@frontendista/design-system/theme.css`: dark by
-	 * default, light with `prefers-color-scheme: light`. Do not set
+	 * default, light with `prefers-color-scheme: light`, or the theme that the
+	 * user selects (`data-theme`, see `theme-switcher.astro`). Do not set
 	 * `colorScheme` here: it can override `data-theme`.
 	 */
 	page: {
